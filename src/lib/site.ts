@@ -11,14 +11,3 @@ export const SITE = {
   medium: "https://medium.com/@kaushiknaru2002",
   web3formsKey: "8b0c55f8-c965-4da2-9be4-5759b65d6a5b", // public client key by design (Web3Forms)
 } as const;
-
-// Owed by the owner (PRD section 13): his statement line and the intro video. Placeholders until then.
-export const HOME: {
-  statement: string;
-  statementIsPlaceholder: boolean;
-  video: { src: string; poster: string; captions: string } | null;
-} = {
-  statement: "I automate the boring parts of my own life, then ship them.",
-  statementIsPlaceholder: true,
-  video: null,
-};
