@@ -43,15 +43,6 @@ function footerScene() {
   scene.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") setTimeout(settle, 700); });
 }
 
-function video() {
-  const box = document.querySelector<HTMLElement>("[data-intro]");
-  const v = box?.querySelector("video");
-  const btn = box?.querySelector<HTMLButtonElement>(".play");
-  if (!box || !v || !btn) return;
-  btn.onclick = () => { v.muted = false; v.controls = true; v.play().catch(() => {}); btn.hidden = true; };
-  v.addEventListener("error", () => v.remove(), { once: true }); // the poster image underneath stays
-}
-
 // Card videos play only while on screen, and never under reduced motion (the poster stays).
 function cardVideos() {
   const vids = Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-card]"));
@@ -111,7 +102,6 @@ function analytics() {
 export function boot() {
   theme();
   footerScene();
-  video();
   cardVideos();
   contactForm();
   analytics();
