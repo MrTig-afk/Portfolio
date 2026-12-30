@@ -1,5 +1,5 @@
 // Small client behaviours. Every page works without them (PRD section 5, branch "JS off").
-import { sendMessage } from "./contact";
+import { isOpen, toggle } from "./genie";
 // Booted once per page load (native cross-document view transitions; no client router, so the CSP holds).
 
 declare global { interface Window { va?: (...a: unknown[]) => void } }
@@ -18,6 +18,11 @@ function theme() {
       root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch { /* private mode: choice lasts this page only */ }
       theme();
+      root.classList.add("theming"); // colours ease over instead of flashing
+      setTimeout(() => root.classList.remove("theming"), 400);
+      b.classList.remove("squash");
+      void b.offsetWidth; // restart the animation on a quick second press
+      b.classList.add("squash");
     };
   });
 }
@@ -56,40 +61,39 @@ function cardVideos() {
   vids.forEach((v) => io.observe(v));
 }
 
-function contactForm() {
-  const form = document.querySelector<HTMLFormElement>("[data-contact]");
-  if (!form) return;
-  const state = form.querySelector<HTMLElement>("[data-state]")!;
-  const show = (cls: string, text: string) => { state.hidden = false; state.className = `state ${cls}`; state.textContent = text; };
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
-    const data = new FormData(form);
-    data.delete("redirect"); // the no-JS path's redirect; the JS path wants Web3Forms' JSON reply
-    btn.disabled = true;
-    show("", "Sending…");
-    const ok = await sendMessage(data);
-    btn.disabled = false;
-    if (!ok) { show("bad", `That did not send. Email me at ${form.dataset.email} instead.`); return; }
-    show("ok", `Message sent. I will reply to ${String(data.get("email"))}.`);
-    window.va?.("event", { name: "form_sent" });
-    form.reset();
-    savePrompt();
+// Email opens a panel (Gmail or mail app). Without JS the control stays a plain mail link.
+function emailPanels() {
+  document.querySelectorAll<HTMLElement>("[data-mail]").forEach((button) => {
+    const panel = button.closest(".wrap, .dock")?.querySelector<HTMLElement>("[data-mail-panel]");
+    if (!panel) return;
+    const flip = () => toggle(panel, button, reduceMotion(), () => {
+      if (isOpen(panel)) panel.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    });
+    button.setAttribute("role", "button");
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", (e) => { e.preventDefault(); flip(); });
+    button.addEventListener("keydown", (e) => {
+      if (e.repeat && (e.code === "Space" || e.code === "Enter")) e.preventDefault(); // a held key counts once
+      else if (e.code === "Space") { e.preventDefault(); button.click(); }
+    });
+    document.addEventListener("pointerdown", (e) => { // iOS sends no click for a tap on plain text
+      const t = e.target as Node;
+      if (isOpen(panel) && !panel.contains(t) && !button.contains(t)) flip();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.code !== "Escape" || !isOpen(panel)) return;
+      button.focus();
+      flip();
+    });
+    const copy = panel.querySelector<HTMLButtonElement>("[data-copy]");
+    copy?.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.copy!); } catch { return; } // refused: the address is there to select
+      copy.classList.add("on");
+      copy.setAttribute("aria-label", "Copied");
+      setTimeout(() => { copy.classList.remove("on"); copy.setAttribute("aria-label", "Copy address"); }, 1600);
+    });
   });
-}
-
-function savePrompt() {
-  const tpl = document.querySelector<HTMLTemplateElement>("#save-prompt");
-  if (!tpl || document.querySelector(".prompt")) return;
-  try { if (sessionStorage.getItem("savePromptClosed")) return; } catch { /* fine */ }
-  const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
-  node.querySelector("[data-close]")?.addEventListener("click", () => {
-    node.remove();
-    try { sessionStorage.setItem("savePromptClosed", "1"); } catch { /* fine */ }
-  });
-  node.querySelector("a")?.addEventListener("click", () => setTimeout(() => node.remove(), 300));
-  document.body.append(node);
 }
 
 function analytics() {
@@ -103,7 +107,6 @@ export function boot() {
   theme();
   footerScene();
   cardVideos();
-  contactForm();
+  emailPanels();
   analytics();
-  if (location.hash === "#sent") savePrompt(); // back from the no-JS form post
 }

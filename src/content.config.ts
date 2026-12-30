@@ -18,6 +18,7 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     key_number: z.object({ value: z.string(), label: z.string() }),
     featured: z.boolean(),
+    company: z.boolean().default(false), // built for a company: its own group on /work
     order: z.number().int(),
     repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/).nullable(),
     links: z.array(link),

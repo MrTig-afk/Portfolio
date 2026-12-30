@@ -12,9 +12,9 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const date = note.data.date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
-<Base title={note.data.title} current="Notes" og={`notes-${note.id}`} description={note.data.summary}>
+<Base title={note.data.title} current="Blogs" og={`blogs-${note.id}`} description={note.data.summary}>
   <div class="wrap ph1">
-    <span class="crumb"><a href="/notes">Notes</a> / {date}</span>
+    <span class="crumb"><a href="/blogs">Blogs</a> / {date}</span>
     <h1>{note.data.title}</h1>
     <p>{note.data.summary}</p>
   </div>

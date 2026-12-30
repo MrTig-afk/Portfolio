@@ -1,6 +1,6 @@
 # mrtig.dev
 
-The personal site of Kaushik Narumanchi, AI and backend engineer in Melbourne: case studies of the systems he builds and runs, notes, and a one-tap way to get in touch.
+The personal site of Kaushik Narumanchi, AI and backend engineer in Melbourne: case studies of the systems he builds and runs, blog posts, and a one-tap way to get in touch.
 
 Live: https://mrtig.dev
 
@@ -9,7 +9,7 @@ Live: https://mrtig.dev
 - [Astro](https://astro.build) 7, static output, with MDX content collections
 - Self-hosted fonts (Newsreader, Geist, Geist Mono), no third-party scripts
 - Link-preview images drawn at build time with satori and resvg
-- Hosted on Vercel; contact form through Web3Forms
+- Hosted on Vercel
 
 ## Run it locally
 
@@ -28,7 +28,7 @@ npm run dev        # http://localhost:4321
 ## Content
 
 - Projects: `src/content/projects/<slug>.mdx` (one file per case study; the frontmatter schema is in `src/content.config.ts`)
-- Notes: `src/content/notes/<slug>.md` (set `external_url` to link a post published elsewhere)
+- Blogs: `src/content/notes/<slug>.md` (set `external_url` to link a post published elsewhere)
 - Open source: `src/content/opensource.json`
 
 The project pages show live facts (last push, latest release, merged PR count) read from the GitHub API at build time. If GitHub cannot be reached, the build still succeeds and those facts are left out. Set `GITHUB_TOKEN` in the build environment to raise the API rate limit.
