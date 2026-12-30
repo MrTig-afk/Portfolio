@@ -1,0 +1,40 @@
+---
+name: IRL World
+kind: Sales automation
+year: 2026
+summary: I turned a founder community's sales process into five Slack buttons, and gave its members a bot that introduces them.
+stack: [JavaScript, Cloudflare Workers, Cloudflare KV, Cloudflare D1, Neon Postgres, Slack API, GoHighLevel, Calendly, Meta Conversions API]
+key_number: { value: "70+", label: new leads handled }
+featured: true
+order: 0
+repo: null
+links: []
+card_video: /assets/irl-world-card.mp4
+poster: /assets/irl-world-card-poster.png
+logo: /assets/logos/irl-world.svg
+status: live
+figure: null
+video: { src: /assets/irl-world-video.mp4, poster: /assets/irl-world-poster.webp, captions: /assets/irl-world-captions.vtt, label: "Kaushik explains the IRL World bots, 59 seconds" }
+arch: [Meta ad, Calendly booking, Cloudflare Worker, Slack buttons, GoHighLevel CRM, Follow-up emails]
+---
+
+## Problem
+
+IRL World is a community for founders and investors. When I joined, its sales process was a long document, and every step was someone remembering to do something.
+
+## What I built
+
+**A sales bot.** A booked call lands in Slack with the person's answers and the ad that brought them in. The team taps one of five buttons, and my code updates the CRM and starts the right follow-up. A no show gets an email right away, then on day 2 and day 7.
+
+**A community bot.** The founder picks two members who should meet, and the bot introduces them. Two weeks later, it asks if they did.
+
+## Key decisions
+
+- **Nobody edits the CRM by hand.** The button tap is the update.
+- **Introductions with limits.** One per person every 28 days at most, never the same pair twice.
+- **Private by design.** The activity log never stores names, emails or phone numbers.
+- **Tested on me first.** One command sends me a sample of every message type, so I could check them all before the bot used the founder's name.
+
+## Results
+
+It's live, it has handled more than 70 new leads, and it runs on free tiers. The sales bot has 535 automated checks behind it. Maya, in the video, is invented.

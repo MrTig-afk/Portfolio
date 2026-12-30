@@ -2,9 +2,11 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import StoryVideo from "../components/StoryVideo.astro";
 import { openSource } from "../lib/opensource";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const os = await openSource();
+const story = projects.find((p) => p.data.video);
 ---
 <Base title="Kaushik Narumanchi" description="AI and backend engineer in Melbourne. Case studies of the systems I build and run: MingleHub, NutriScan, Claude Remote and more.">
   <section class="wrap hero">
@@ -13,6 +15,12 @@ const os = await openSource();
       <h1>I automate the boring parts of my own life, then ship them.</h1>
       <div class="avail">Open to full-time roles from December 2026</div>
     </div>
+    {story?.data.video && (
+      <div class="story-box">
+        <StoryVideo video={story.data.video} />
+        <a class="tlink" href={`/work/${story.id}`}>Read the {story.data.name} case study →</a>
+      </div>
+    )}
   </section>
   <section class="wrap sec" aria-labelledby="os-strip">
     <div class="osstrip">

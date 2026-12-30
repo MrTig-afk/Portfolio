@@ -6,11 +6,11 @@ import { openSource } from "../../lib/opensource";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const os = await openSource();
 ---
-<Base title="Portfolio" current="Portfolio" og="work" description="Five systems I built and run, each with a case study: the problem, the architecture and the decisions behind it. Plus my open source contributions.">
+<Base title="Portfolio" current="Portfolio" og="work" description="Six systems I built and run, each with a case study: the problem, the architecture and the decisions behind it. Plus my open source contributions.">
   <div class="wrap ph1">
     <span class="kick">Portfolio · {projects.length} projects</span>
     <h1>Things I built and run</h1>
-    <p>Each one started as a problem in my own week. Every project links to a full case study with the architecture and the decisions behind it.</p>
+    <p>Each one started as a real problem, in my own week or at work. Every project links to a full case study with the architecture and the decisions behind it.</p>
   </div>
   <section class="wrap sec" aria-labelledby="os">
     <div class="sec-head"><h2 id="os">Open source</h2></div>

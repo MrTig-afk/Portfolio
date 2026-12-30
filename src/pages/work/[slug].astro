@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import StoryVideo from "../../components/StoryVideo.astro";
 import { fmtDate, getProjectFacts } from "../../lib/github";
 
 export async function getStaticPaths() {
@@ -19,14 +20,16 @@ const LABEL = { live: "Open live", github: "GitHub", npm: "npm", vscode: "VS Cod
 const STATUS = { live: "Live", shipped: "Shipped", archived: "Archived" } as const;
 ---
 <Base title={p.name} current="Portfolio" og={`work-${project.id}`} description={p.summary}>
+  <div class={p.video ? "wrap cs-video" : undefined}>
   <div class="wrap ph1">
     <span class="crumb"><a href="/work">Portfolio</a> / {p.name}</span>
     <h1>{p.name}</h1>
     <p>{p.summary}</p>
-    <div class="row mt">
+    {p.links.length > 0 && <div class="row mt">
       {p.links.map((l, i) => <a class={i === 0 ? "btn solid" : "btn"} href={l.url} target={l.url.startsWith("https://mrtig.dev") ? undefined : "_blank"} rel="noopener">{l.label ?? LABEL[l.kind]}</a>)}
-    </div>
+    </div>}
   </div>
+  {p.video && <div class="story-box"><StoryVideo video={p.video} /></div>}
   <section class="wrap sec">
     <div class="facts">
       <div><b>{p.year}</b><span>year</span></div>
@@ -40,7 +43,7 @@ const STATUS = { live: "Live", shipped: "Shipped", archived: "Archived" } as con
   </section>
   <section class="wrap sec">
     <div class="cs-wrap">
-      <nav class="toc" aria-label="On this page">{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+      {!p.video && <nav class="toc" aria-label="On this page">{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
       <article class="prose">
         {p.figure && (
           <figure class="figure">
@@ -53,8 +56,8 @@ const STATUS = { live: "Live", shipped: "Shipped", archived: "Archived" } as con
           {p.arch.map((n, i) => <>{i > 0 && <span class="a" aria-hidden="true">→</span>}<span class="n">{n}</span></>)}
         </div>
         <Content />
-        <h2>Links</h2>
-        <ul>{p.links.map((l) => <li><a class="tlink" href={l.url} target={l.url.startsWith("https://mrtig.dev") ? undefined : "_blank"} rel="noopener">{l.label ?? LABEL[l.kind]}</a></li>)}</ul>
+        {p.links.length > 0 && <h2>Links</h2>}
+        {p.links.length > 0 && <ul>{p.links.map((l) => <li><a class="tlink" href={l.url} target={l.url.startsWith("https://mrtig.dev") ? undefined : "_blank"} rel="noopener">{l.label ?? LABEL[l.kind]}</a></li>)}</ul>}
         <div class="pn">
           <a href={`/work/${prev.id}`}><span>← Previous</span><b>{prev.data.name}</b></a>
           <a href={`/work/${next.id}`}><span>Next →</span><b>{next.data.name}</b></a>
@@ -62,4 +65,5 @@ const STATUS = { live: "Live", shipped: "Shipped", archived: "Archived" } as con
       </article>
     </div>
   </section>
+  </div>
 </Base>

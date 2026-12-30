@@ -26,6 +26,7 @@ const projects = defineCollection({
     logo: z.string(),
     status: z.enum(["live", "shipped", "archived"]),
     figure: z.object({ src: z.string(), alt: z.string(), caption: z.string() }).nullable(),
+    video: z.object({ src: z.string(), poster: z.string(), captions: z.string(), label: z.string() }).optional(),
     arch: z.array(z.string()),
   }),
 });

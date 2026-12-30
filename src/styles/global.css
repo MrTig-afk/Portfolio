@@ -126,6 +126,12 @@ p { margin: 0; }
 .avail::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
 @media (min-width: 768px) { .hero { padding-block: 64px 40px; } .hero h1 { font-size: 54px; max-width: 820px; } }
 
+/* the video where I explain a project */
+.story-box { display: grid; gap: 12px; justify-items: center; width: min(100%, 340px); margin-inline: auto; }
+/* fits a short window so the play controls show; 240px keeps the controls usable on a phone held sideways */
+.story { width: min(100%, max(240px, calc((100vh - 150px) * 9 / 16))); height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: var(--paper-2); box-shadow: var(--shadow); }
+@media (min-width: 900px) { .hero:has(.story-box) { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: center; } .hero .copy { align-content: center; } }
+
 /* project cards */
 .plist { display: grid; gap: 30px; }
 @media (min-width: 768px) { .plist.two, .plist.three { grid-template-columns: 1fr 1fr; gap: 36px 32px; } }
@@ -199,6 +205,20 @@ p { margin: 0; }
 .pn span { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); }
 .pn b { font-family: var(--f-display); font-weight: 400; font-size: 18px; }
 .pn a:last-child { text-align: right; }
+
+/* case study with a video: text on the left, the video stays in view on the right; on a phone it follows the title */
+.cs-video .wrap { padding-inline: 0; max-width: none; }
+.cs-video .sec { border-top: 0; }
+.cs-video .cs-wrap { grid-template-columns: minmax(0, 1fr); }
+.cs-video .story-box { margin-top: 18px; }
+@media (min-width: 900px) {
+  .cs-video { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 64px; align-items: start; }
+  .cs-video > * { grid-column: 1; }
+  .cs-video > .story-box { grid-column: 2; grid-row: 1 / span 3; margin-block: 56px 40px; }
+  .cs-video .facts { grid-template-columns: repeat(2, 1fr); }
+}
+/* in a shorter window a pinned video would hide its own controls */
+@media (min-width: 900px) and (min-height: 520px) { .cs-video > .story-box { position: sticky; top: 90px; } }
 
 /* about */
 .about-grid { display: grid; gap: 34px; }
