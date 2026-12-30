@@ -33,14 +33,16 @@ const el = (type: string, style: Record<string, unknown>, children: unknown) => 
 
 export const GET: APIRoute = async ({ props }) => {
   const { kicker, title, foot } = props as Card;
-  const mono = { fontFamily: "Geist Mono", fontSize: 26, color: "#8a8278", letterSpacing: 1 };
+  const mono = { fontFamily: "Geist Mono", fontSize: 20, lineHeight: 1.4, color: "#6f675e" };
+  const side = { width: 285, height: 630, boxSizing: "border-box", display: "flex", flexDirection: "column", padding: "40px 22px" };
+  // The photo is the middle 630 x 630: WhatsApp and others crop the card to that square.
   const tree = el("div", { width: 1200, height: 630, display: "flex", background: "#efe9df" }, [
-    el("div", { width: 716, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 44px 64px 72px" }, [
-      el("div", { ...mono, textTransform: "uppercase" }, kicker),
-      el("div", { fontFamily: "Newsreader", fontSize: title.length > 40 ? 58 : 96, lineHeight: 1.05, color: "#22201c", letterSpacing: -1 }, title),
-      el("div", { ...mono, fontSize: 24 }, foot.length > 76 ? `${foot.slice(0, 75).trimEnd()}…` : foot),
+    el("div", { ...side, justifyContent: "space-between" }, [
+      el("div", mono, kicker),
+      el("div", { fontFamily: "Newsreader", fontSize: title.length > 40 ? 32 : 39, lineHeight: 1.08, color: "#22201c", letterSpacing: -1 }, title),
     ]),
-    { type: "img", props: { src: photo, width: 484, height: 630, style: { flexShrink: 0 } } },
+    { type: "img", props: { src: photo, width: 630, height: 630, style: { flexShrink: 0 } } },
+    el("div", { ...side, justifyContent: "flex-end" }, [el("div", mono, foot.length > 76 ? `${foot.slice(0, 75).trimEnd()}…` : foot)]),
   ]);
   const svg = await satori(tree as any, { width: 1200, height: 630, fonts });
   const png = new Resvg(svg).render().asPng();
