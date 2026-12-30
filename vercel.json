@@ -28,6 +28,16 @@
       "source": "/FinanceTracker%20Dashboard.html",
       "destination": "/work/financetracker",
       "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/notes/(.*)",
+      "destination": "/blogs/$1",
+      "permanent": true
     }
   ],
   "headers": [

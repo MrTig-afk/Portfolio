@@ -1,0 +1,16 @@
+---
+import { SITE } from "../lib/site";
+const { email } = SITE.contact;
+---
+<div class="mailp" role="dialog" aria-label="Email me" data-mail-panel hidden>
+  <b>Email me</b>
+  <div class="addr">
+    <span>{email}</span>
+    <button class="ibtn copy" type="button" data-copy={email} aria-label="Copy address">
+      <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
+      <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+    </button>
+  </div>
+  <a class="btn solid" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`} target="_blank" rel="noopener" data-event="email">Open Gmail</a>
+  <a class="btn" href={`mailto:${email}`} data-event="email">Open mail app</a>
+</div>

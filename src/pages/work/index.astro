@@ -28,8 +28,12 @@ const os = await openSource();
       </div>
     ))}</div>
   </section>
+  <section class="wrap sec" aria-labelledby="companies">
+    <div class="sec-head"><h2 id="companies">Built for companies</h2></div>
+    <div class="plist feature">{projects.filter((p) => p.data.company).map((p) => <ProjectCard project={p} detail />)}</div>
+  </section>
   <section class="wrap sec" aria-labelledby="projects">
-    <h2 id="projects" class="visually-hidden">Projects</h2>
-    <div class="plist two">{projects.map((p) => <ProjectCard project={p} detail />)}</div>
+    <div class="sec-head"><h2 id="projects">My own projects</h2></div>
+    <div class="plist two">{projects.filter((p) => !p.data.company).map((p) => <ProjectCard project={p} detail />)}</div>
   </section>
 </Base>

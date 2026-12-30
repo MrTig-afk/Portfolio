@@ -10,13 +10,14 @@ export default defineConfig({
   // header-only directives are set in vercel.json.
   security: {
     csp: {
+      styleDirective: { hashes: ["sha256-SREix9zPMZHrSuo8zRSjb672r1gsHIh96MJuaZq6iJo="] }, // the @view-transition rule in Base.astro
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        "connect-src 'self' https://api.web3forms.com",
-        "form-action 'self' https://api.web3forms.com",
+        "connect-src 'self'",
+        "form-action 'none'",
         "base-uri 'self'",
         "object-src 'none'",
       ],
