@@ -33,6 +33,6 @@ const story = projects.find((p) => p.data.video);
   </section>
   <section class="wrap sec" aria-labelledby="projects">
     <h2 id="projects" class="visually-hidden">Projects</h2>
-    <div class="plist three">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    <div class="plist three">{projects.filter((p) => p !== story).map((p) => <ProjectCard project={p} />)}</div>
   </section>
 </Base>
